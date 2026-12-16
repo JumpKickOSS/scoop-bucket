@@ -1,12 +1,12 @@
 {
   "architecture": {
     "64bit": {
-      "url": "https://jumpkick.build/releases/0.72.0/jk-0.72.0-windows-amd64.zip",
-      "hash": "066496db3b14add5932824918ae5ffa204054b66350f1518e23495fae2a303d7"
+      "url": "https://jumpkick.build/releases/0.73.0/jk-0.73.0-windows-amd64.zip",
+      "hash": "88c849934630d52d594493f78d70549046b75617c064e49ed09a8097f19efc18"
     },
     "arm64": {
-      "url": "https://jumpkick.build/releases/0.72.0/jk-0.72.0-windows-arm64.zip",
-      "hash": "fa5118768ae6171eb2a1165a0178a68f6583902cba4084de4f89028726fc3d77"
+      "url": "https://jumpkick.build/releases/0.73.0/jk-0.73.0-windows-arm64.zip",
+      "hash": "0cfc5abfc15dd0589d4162d8e4ec6ea275582e6899dc9de7bade867ced86ce76"
     }
   },
   "autoupdate": {
@@ -23,7 +23,12 @@
     }
   },
   "bin": [
-    "bin\\jk.exe"
+    "bin\\jk.exe",
+    [
+      "bin\\jk.exe",
+      "jkx",
+      "tool run"
+    ]
   ],
   "checkver": {
     "regex": "version ([\\d.]+[-+0-9A-Za-z.]*)",
@@ -33,5 +38,5 @@
   "homepage": "https://jumpkick.build",
   "license": "Apache-2.0",
   "notes": "Update jk with scoop update, not jk self update: scoop owns these files. jk keeps its state in ~\\.jk (JK_HOME to move it). The Java pack's jars are fetched, verified, into ~\\.jk\\pack-payloads the first time a Java project needs them; jk pack install java fetches them now.",
-  "version": "0.72.0"
+  "version": "0.73.0"
 }
