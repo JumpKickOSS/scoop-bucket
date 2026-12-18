@@ -1,12 +1,12 @@
 {
   "architecture": {
     "64bit": {
-      "url": "https://jumpkick.build/releases/0.73.0/jk-0.73.0-windows-amd64.zip",
-      "hash": "88c849934630d52d594493f78d70549046b75617c064e49ed09a8097f19efc18"
+      "url": "https://jumpkick.build/releases/0.73.1/jk-0.73.1-windows-amd64.zip",
+      "hash": "54fc27d8506a3a5e7cf803db15d89aab99ac7c67951cf43c6686024562cb21b0"
     },
     "arm64": {
-      "url": "https://jumpkick.build/releases/0.73.0/jk-0.73.0-windows-arm64.zip",
-      "hash": "0cfc5abfc15dd0589d4162d8e4ec6ea275582e6899dc9de7bade867ced86ce76"
+      "url": "https://jumpkick.build/releases/0.73.1/jk-0.73.1-windows-arm64.zip",
+      "hash": "d1a72ccada048e594c814508a537c4835a6b8269dfa20f03e0449789d9e0d09c"
     }
   },
   "autoupdate": {
@@ -38,5 +38,5 @@
   "homepage": "https://jumpkick.build",
   "license": "Apache-2.0",
   "notes": "Update jk with scoop update, not jk self update: scoop owns these files. jk keeps its state in ~\\.jk (JK_HOME to move it). The Java pack's jars are fetched, verified, into ~\\.jk\\pack-payloads the first time a Java project needs them; jk pack install java fetches them now.",
-  "version": "0.73.0"
+  "version": "0.73.1"
 }
