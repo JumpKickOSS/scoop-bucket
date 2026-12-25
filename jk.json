@@ -1,42 +1,39 @@
 {
-  "architecture": {
-    "64bit": {
-      "url": "https://jumpkick.build/releases/0.74.0/jk-0.74.0-windows-amd64.zip",
-      "hash": "a831c15489f9b2a5640aaa84e8c3fd8edeecfe26fc9534cd02a0f76d6e6af678"
-    },
-    "arm64": {
-      "url": "https://jumpkick.build/releases/0.74.0/jk-0.74.0-windows-arm64.zip",
-      "hash": "5d3c1b7254d13d32d76d18e9f34962367e3641e078eabf581cea33448bb3472a"
-    }
-  },
   "autoupdate": {
-    "architecture": {
-      "64bit": {
-        "url": "https://jumpkick.build/releases/$version/jk-$version-windows-amd64.zip"
-      },
-      "arm64": {
-        "url": "https://jumpkick.build/releases/$version/jk-$version-windows-arm64.zip"
-      }
-    },
     "hash": {
       "url": "$baseurl/SHA256SUMS"
-    }
+    },
+    "url": "https://jumpkick.build/releases/$version/install.ps1"
   },
-  "bin": [
-    "bin\\jk.exe",
-    [
-      "bin\\jk.exe",
-      "jkx",
-      "tool run"
-    ]
-  ],
   "checkver": {
     "regex": "version ([\\d.]+[-+0-9A-Za-z.]*)",
     "url": "https://jumpkick.build/releases/latest/LATEST"
   },
   "description": "JumpKick: the workbench for coding agents, and the JVM build tool it integrates",
+  "hash": "7da3d4ae2461a8b4558c2387a6091c9bfc4eef06891bb6afa569ddc6e0d37348",
   "homepage": "https://jumpkick.build",
+  "installer": {
+    "script": [
+      "if ($global) { throw 'jk is installed for one user, into ~\\.jk: scoop install it without --global' }",
+      "$jkhome = if ($env:JK_HOME) { $env:JK_HOME } else { Join-Path $HOME '.jk' }",
+      "if (!(Test-Path \"$jkhome\\bin\\jk.exe\")) {",
+      "    $env:JK_INSTALL_VIA = 'scoop'",
+      "    try { & \"$dir\\install.ps1\" } finally { Remove-Item Env:JK_INSTALL_VIA }",
+      "}"
+    ]
+  },
   "license": "Apache-2.0",
-  "notes": "This jk installs jk into ~\\.jk (JK_HOME to move it) at its first command, and that jk updates itself there; scoop update changes only this entry point, and scoop uninstall leaves ~\\.jk (delete it to remove jk entirely). The Java pack's jars are fetched, verified, into ~\\.jk\\pack-payloads the first time a Java project needs them; jk pack install java fetches them now.",
-  "version": "0.74.0"
+  "notes": "jk is in ~\\.jk (JK_HOME to move it) and updates itself there (jk self update); scoop update changes only this package. scoop uninstall leaves ~\\.jk: delete it to remove jk entirely.",
+  "post_install": [
+    "$jkhome = if ($env:JK_HOME) { $env:JK_HOME } else { Join-Path $HOME '.jk' }",
+    "shim \"$jkhome\\bin\\jk.exe\" $global 'jk'",
+    "shim \"$jkhome\\bin\\jk.exe\" $global 'jkx' 'tool run'"
+  ],
+  "uninstaller": {
+    "script": [
+      "'jk', 'jkx' | ForEach-Object { rm_shim $_ (shimdir $global) $app }"
+    ]
+  },
+  "url": "https://jumpkick.build/releases/0.74.1/install.ps1",
+  "version": "0.74.1"
 }
