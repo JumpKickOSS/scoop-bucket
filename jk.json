@@ -34,6 +34,6 @@
       "'jk', 'jkx' | ForEach-Object { rm_shim $_ (shimdir $global) $app }"
     ]
   },
-  "url": "https://jumpkick.build/releases/0.74.1/install.ps1",
-  "version": "0.74.1"
+  "url": "https://jumpkick.build/releases/0.74.2/install.ps1",
+  "version": "0.74.2"
 }
